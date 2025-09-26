@@ -1,0 +1,12 @@
+executable              = $(FILEDIR)/runStbcJob300.sh
+arguments               = "$(Process) $(ITERATION) $(RUNNUMBER) $(NBINS) $(PERIOD) $(WORKDIR) $(AODDIR) $(FILEDIR)"
+log                     = $(WORKDIR)/$(RUNNUMBER)/log/test_$(RUNNUMBER).log
+output                  = $(WORKDIR)/$(RUNNUMBER)/log/outfile_$(RUNNUMBER).txt
+error                   = $(WORKDIR)/$(RUNNUMBER)/log/errors_$(RUNNUMBER).txt
++UseOS                  = "el9"
++JobCategory            = "medium"
+request_cpus            = 1
+request_memory          = 4G
+
+max_idle                = 100
+queue 101

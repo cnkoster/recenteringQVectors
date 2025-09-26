@@ -1,0 +1,13 @@
+
+executable              = $(FILEDIR)/runStbcJob1.sh
+arguments               = "0 $(ITERATION) $(RUNNUMBER) $(NBINS) $(PERIOD) $(WORKDIR) $(AODDIR) $(FILEDIR)"
+log                     = $(WORKDIR)/$(RUNNUMBER)/log/test0_$(RUNNUMBER).log
+output                  = $(WORKDIR)/$(RUNNUMBER)/log/outfile0_$(RUNNUMBER).txt
+error                   = $(WORKDIR)/$(RUNNUMBER)/log/errors0_$(RUNNUMBER).txt
++UseOS                  = "el9"
++JobCategory            = "medium"
+
+request_cpus            = 1
+request_memory          = 4G
+
+queue

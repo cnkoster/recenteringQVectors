@@ -1,0 +1,9 @@
+executable              = $(FILEDIR)/merge.sh
+arguments               = "$(ITERATION) $(MERGESTEP) $(RUNNUMBER) $(PERIOD) $(WORKDIR) $(AODDIR)"
+log                     = $(WORKDIR)/$(RUNNUMBER)/log/test_Merge_$(RUNNUMBER).log
+output                  = $(WORKDIR)/$(RUNNUMBER)/log/outfile_Merge_$(RUNNUMBER).txt
+error                   = $(WORKDIR)/$(RUNNUMBER)/log/errors_Merge_$(RUNNUMBER).txt
++UseOS                  = "el9"
++JobCategory            = "short"
+request_cpus            = 1
+request_memory          = 4G
