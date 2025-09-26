@@ -1,11 +1,10 @@
-## How to run the recentering in postProcess 
+## How to run the recentering 
 
 # Download AO2D files from Hyperloop
 1) Use the files in `/user/nkoster/PhD/CopyFromGrid`
 2) To download derived data use: `copyGridDerData.sh`
     - arguments are `<ALIEN_DIR>` and `<RUNNUMBER>` 
     - output dir needs to be set in `copyGridDerData.sh`
-
 
 # Start the recentering 
 1) Use the generate_DAG.sh file to generate all the dag files 
@@ -34,14 +33,14 @@
 > HAPPY ANALYSING! 
 
 # If you don't want to use the DAG-files (For not submutting jobs on the HTCondor cluster)
-    - You do need the derived data from o2-analysis-cf-zdc-q-vectors
-        - To run for recentering you first need to run to get the calibration files for energy gain equalisation and vmean per run. 
-        - What I have already can be found in: Users/c/ckoster/ZDC/<Period>/
-        - These paths are configurables in the task. (For running on hyperloop or locally.)
-    - Use `runStbsJob1.sh` for 4D recentering 
-    - Use `runStbsJob300.sh` for 1D recentering + `merge.sh` to merge all the subfiles created 
+1) You do need the derived data from o2-analysis-cf-zdc-q-vectors
+    - To run for recentering you first need to run to get the calibration files for energy gain equalisation and vmean per run. 
+    - What I have already can be found in: Users/c/ckoster/ZDC/<Period>/
+    - These paths are configurables in the task. (For running on hyperloop or locally.)
+2) Use `runStbsJob1.sh` for 4D recentering 
+3) Use `runStbsJob300.sh` for 1D recentering + `merge.sh` to merge all the subfiles created 
     - These files use the `Recentering.C` macro 
-    - For the shift correction you can use `doShiftCorrection.C` (This is also implemented in the task for hyperloop)
+4) For the shift correction you can use `doShiftCorrection.C` (This is also implemented in the task for hyperloop)
 
 
 
