@@ -2,7 +2,7 @@ double Psi(double y, double x){
     return 1.0 * TMath::ATan2(y, x);
 }
 
-void doShiftCorrection(TString inputfilename = "/dcache/alice/nkoster/PhD/q-vectors/LHC24_PbPb_pass2/559575/AO2D5.root") {
+void doShiftCorrection(TString inputfilename = "AO2D5.root") {
     TFile *fin = TFile::Open(inputfilename.Data(),"READ");
   if(!fin) {
     printf("  +++ FILE %s not found!!!\n\n", inputfilename.Data());
