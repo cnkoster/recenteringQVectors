@@ -1,12 +1,16 @@
-## How to run the recentering 
+# How to run the recentering 
 
-# Download AO2D files from Hyperloop
-1) Use the files in `/user/nkoster/PhD/CopyFromGrid`
+### Download AO2D files from Hyperloop
 2) To download derived data use: `copyGridDerData.sh`
     - arguments are `<ALIEN_DIR>` and `<RUNNUMBER>` 
     - output dir needs to be set in `copyGridDerData.sh`
 
-# Start the recentering 
+### Upload calibration files to CCDB
+1) Use `makeTList_recentering.sh` to make 1 TList of all recentering histos
+2) We upload on a run-by-run basis, so use `getRunDuration.C` to get timestamps for start and end of run 
+3) Run uploadCCDB.sh and iterate over runlist and upload the TList to CCDB. 
+
+### Start the recentering 
 1) Use the generate_DAG.sh file to generate all the dag files 
     - Usage: generate_DAG.sh `<period>` `<WORKDIR>` `<AODDIR>` [runlist]
         - Here the period is the LHC period you are working on 
@@ -32,7 +36,7 @@
 
 > HAPPY ANALYSING! 
 
-# If you don't want to use the DAG-files (For not submutting jobs on the HTCondor cluster)
+### If you don't want to use the DAG-files (For not submutting jobs on the HTCondor cluster)
 1) You do need the derived data from o2-analysis-cf-zdc-q-vectors
     - To run for recentering you first need to run to get the calibration files for energy gain equalisation and vmean per run. 
     - What I have already can be found in: Users/c/ckoster/ZDC/<Period>/
